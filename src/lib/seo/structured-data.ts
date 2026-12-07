@@ -6,20 +6,35 @@ import { env } from "@/lib/env";
 import { defaultDescription } from "./metadata";
 
 /**
- * Organization + ProfessionalService for the whole site (docs/09-SEO.md).
+ * Site-wide graph: Organization + ProfessionalService, and the WebSite it publishes (the
+ * WebSite node is what search engines use for the site name). docs/09-SEO.md.
  * Built from confirmed content only. No review or rating markup, by design.
  */
 export function organizationJsonLd() {
   const url = `${env.siteUrl}/`;
-  return {
-    "@context": "https://schema.org",
+  const organization = {
     "@type": ["Organization", "ProfessionalService"],
     "@id": `${url}#organization`,
     name: site.name,
     alternateName: site.companyName,
     url,
-    logo: `${env.siteUrl}${site.logo.src}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${env.siteUrl}${site.logoPng.src}`,
+      width: site.logoPng.width,
+      height: site.logoPng.height,
+    },
+    image: `${env.siteUrl}${site.logoPng.src}`,
     email: site.email,
+    telephone: site.phone,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: site.email,
+      telephone: site.phone,
+      areaServed: "Worldwide",
+      availableLanguage: "English",
+    },
     description: defaultDescription,
     address: {
       "@type": "PostalAddress",
@@ -35,6 +50,16 @@ export function organizationJsonLd() {
     ],
     sameAs: [site.linkedinUrl],
   };
+  const website = {
+    "@type": "WebSite",
+    "@id": `${url}#website`,
+    url,
+    name: site.name,
+    alternateName: site.companyName,
+    inLanguage: "en",
+    publisher: { "@id": organization["@id"] },
+  };
+  return { "@context": "https://schema.org", "@graph": [organization, website] };
 }
 
 const organizationRef = () => ({ "@id": `${env.siteUrl}/#organization` });

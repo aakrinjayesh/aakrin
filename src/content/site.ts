@@ -13,6 +13,8 @@ export const site = {
     display: "+91 72596 88052",
     url: "https://wa.me/917259688052",
   },
+  /** Business phone: the number the previous site used for its tel: link (same as WhatsApp). */
+  phone: "+91-72596-88052",
   address: {
     streetAddress: "#112, First Floor, Confident Oxygen Mall, Chambenahalli, Sarjapura Road",
     locality: "Bangalore",
@@ -22,6 +24,8 @@ export const site = {
   },
   logo: { src: "/brand/aakrin-logo.svg", width: 464, height: 102 } satisfies ImageAsset,
   logoOnDark: { src: "/brand/aakrin-logo-white.svg", width: 464, height: 102 } satisfies ImageAsset,
+  /** Raster copy of `logo` (3x) for structured data: search engines expect PNG/JPG, >= 112px. */
+  logoPng: { src: "/brand/aakrin-logo.png", width: 1392, height: 306 } satisfies ImageAsset,
 } as const;
 
 /** Positioning from docs/01-POSITIONING.md and the approved Stage 1 decisions. */

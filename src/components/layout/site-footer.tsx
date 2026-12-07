@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { primaryNav } from "@/content/navigation";
 import { site } from "@/content/site";
+import { paths } from "@/lib/seo/routes";
 import { Container } from "./container";
 
 const footerLink =
@@ -76,9 +77,14 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {site.companyName}. All rights reserved.
           </p>
-          <a href="#main" className={footerLink}>
-            Back to top ↑
-          </a>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href={paths.privacy} className={footerLink}>
+              Privacy policy
+            </Link>
+            <a href="#main" className={footerLink}>
+              Back to top ↑
+            </a>
+          </div>
         </div>
       </Container>
     </footer>

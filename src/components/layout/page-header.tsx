@@ -11,13 +11,15 @@ type PageHeaderProps = {
   eyebrow: string;
   title: string;
   lede: string;
+  /** Show the primary/secondary CTAs (off for pages such as the privacy policy) */
+  actions?: boolean;
 };
 
 /**
  * Top of a section page: breadcrumb trail (visible, plus BreadcrumbList JSON-LD), the page's
- * only H1, a lede and the primary/secondary CTAs.
+ * only H1, a lede and, by default, the primary/secondary CTAs.
  */
-export function PageHeader({ breadcrumbs, eyebrow, title, lede }: PageHeaderProps) {
+export function PageHeader({ breadcrumbs, eyebrow, title, lede, actions = true }: PageHeaderProps) {
   const trail = [{ name: "Home", path: "/" }, ...breadcrumbs];
 
   return (
@@ -59,15 +61,22 @@ export function PageHeader({ breadcrumbs, eyebrow, title, lede }: PageHeaderProp
         </h1>
         <p className="max-w-[40em] text-lg leading-[1.55]">{lede}</p>
       </div>
-      <div className="flex flex-wrap gap-3">
-        <Cta kind="book" placement="page_header" event="cta_book_hero" className="max-sm:w-full" />
-        <Cta
-          kind="enquire"
-          placement="page_header"
-          event="cta_enquire_hero"
-          className="max-sm:w-full"
-        />
-      </div>
+      {actions && (
+        <div className="flex flex-wrap gap-3">
+          <Cta
+            kind="book"
+            placement="page_header"
+            event="cta_book_hero"
+            className="max-sm:w-full"
+          />
+          <Cta
+            kind="enquire"
+            placement="page_header"
+            event="cta_enquire_hero"
+            className="max-sm:w-full"
+          />
+        </div>
+      )}
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
     </Section>
   );

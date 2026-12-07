@@ -8,6 +8,7 @@ export const paths = {
   salesforce: "/salesforce/",
   industries: "/industries/",
   about: "/about/",
+  privacy: "/privacy/",
   start: "/start/",
 } as const;
 
@@ -26,4 +27,5 @@ export const publicRoutes: readonly SitemapEntry[] = [
   { path: paths.salesforce, changeFrequency: "monthly", priority: 0.9 },
   { path: paths.industries, changeFrequency: "monthly", priority: 0.8 },
   { path: paths.about, changeFrequency: "monthly", priority: 0.7 },
+  { path: paths.privacy, changeFrequency: "yearly", priority: 0.2 },
 ];
