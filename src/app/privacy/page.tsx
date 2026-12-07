@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Section } from "@/components/layout/section";
-import { privacyPage as copy, privacySections, type Inline } from "@/content/privacy";
+import { RichText } from "@/components/ui/rich-text";
+import { privacyPage as copy, privacySections } from "@/content/privacy";
 import { site } from "@/content/site";
 import { env } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -10,24 +10,6 @@ import { paths } from "@/lib/seo/routes";
 export const metadata = pageMetadata({ ...copy.meta, path: paths.privacy });
 
 const linkClass = "font-semibold text-accent-strong underline underline-offset-4";
-
-function renderInline(parts: readonly Inline[]): ReactNode {
-  return parts.map((part, i) => {
-    if (typeof part === "string") return part;
-    const external = part.href.startsWith("http");
-    return (
-      <a
-        key={i}
-        href={part.href}
-        className={linkClass}
-        {...(external ? { target: "_blank", rel: "noopener" } : {})}
-      >
-        {part.label}
-        {external && <span className="sr-only"> (opens in a new tab)</span>}
-      </a>
-    );
-  });
-}
 
 export default function PrivacyPage() {
   // Provider sections only appear when that provider is actually loaded on this deployment
@@ -63,11 +45,15 @@ export default function PrivacyPage() {
               </h2>
               {section.blocks.map((block, i) =>
                 block.kind === "p" ? (
-                  <p key={i}>{renderInline(block.text)}</p>
+                  <p key={i}>
+                    <RichText parts={block.text} />
+                  </p>
                 ) : (
                   <ul key={i} className="grid list-disc gap-2 pl-5 marker:text-accent">
                     {block.items.map((item, j) => (
-                      <li key={j}>{renderInline(item)}</li>
+                      <li key={j}>
+                        <RichText parts={item} />
+                      </li>
                     ))}
                   </ul>
                 ),

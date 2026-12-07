@@ -1,7 +1,7 @@
 import { platforms } from "@/content/platforms";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
-import { confirmed } from "@/content/types";
+import { confirmed, inlineToText, type Inline } from "@/content/types";
 import { env } from "@/lib/env";
 import { defaultDescription } from "./metadata";
 
@@ -98,6 +98,22 @@ export function servicesJsonLd(pagePath: string) {
         provider: organizationRef(),
         areaServed: "Worldwide",
       },
+    })),
+  };
+}
+
+/**
+ * FAQPage for questions shown on the page (the markup must match the visible text). Google only
+ * shows FAQ rich results for a few site types, but the markup still describes the Q&A clearly.
+ */
+export function faqJsonLd(items: readonly { question: string; answer: readonly Inline[] }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: inlineToText(item.answer) },
     })),
   };
 }

@@ -6,8 +6,8 @@
 // Sections marked `when` render only when that provider is switched on, so the page always
 // matches the deployment.
 
-/** Text with optional links: plain strings, or { label, href } for a link. */
-export type Inline = string | { label: string; href: string };
+import type { Inline } from "./types";
+
 export type Block =
   { kind: "p"; text: readonly Inline[] } | { kind: "ul"; items: readonly (readonly Inline[])[] };
 

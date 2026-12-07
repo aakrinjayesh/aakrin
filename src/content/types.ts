@@ -21,6 +21,14 @@ export function isConfirmed<T extends Fact>(item: T | undefined): item is T {
   return item?.status === "confirmed";
 }
 
+/** Copy with optional links: plain strings, or { label, href } for a link (components/ui/rich-text). */
+export type Inline = string | { label: string; href: string };
+
+/** The same copy as plain text, e.g. for structured data. */
+export function inlineToText(parts: readonly Inline[]): string {
+  return parts.map((part) => (typeof part === "string" ? part : part.label)).join("");
+}
+
 export interface ImageAsset {
   /** Path under /public */
   src: string;

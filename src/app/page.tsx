@@ -2,6 +2,7 @@ import { AudiencePaths } from "@/components/home/audience-paths";
 import { ClientLogos } from "@/components/home/client-logos";
 import { EnquirySection } from "@/components/home/enquiry-section";
 import { ExpertiseSection } from "@/components/home/expertise-section";
+import { FaqSection } from "@/components/home/faq-section";
 import { FinalCta } from "@/components/home/final-cta";
 import { Hero } from "@/components/home/hero";
 import { HowWeWork } from "@/components/home/how-we-work";
@@ -35,6 +36,7 @@ export default function HomePage() {
       <HowWeWork />
       <EnquirySection />
       <QualificationCta />
+      <FaqSection />
       <FinalCta />
     </>
   );
