@@ -12,6 +12,11 @@ export interface Platform extends Fact {
   slug: string;
   group: PlatformGroup;
   summary: string;
+  /**
+   * What engineering work on this cloud typically covers (shown on /salesforce/). Describes the
+   * product area, never Aakrin's past projects. Drafted 2026-12-07: needs product review.
+   */
+  typicalWork: string;
 }
 
 export const platformGroups: Record<PlatformGroup, string> = {
@@ -26,6 +31,8 @@ export const platforms: readonly Platform[] = [
     slug: "sales-cloud",
     group: "customer",
     summary: "Leads, opportunities, forecasting and the sales process.",
+    typicalWork:
+      "The lead-to-opportunity process, sales automation, forecasting and reporting, and connections to quoting, ERP and marketing systems.",
     status: "confirmed",
   },
   {
@@ -34,6 +41,8 @@ export const platforms: readonly Platform[] = [
     slug: "service-cloud",
     group: "customer",
     summary: "Case management, service channels and support operations.",
+    typicalWork:
+      "Case routing and queues, the service console, knowledge, and connecting support channels such as email, chat and phone.",
     status: "confirmed",
   },
   {
@@ -42,6 +51,8 @@ export const platforms: readonly Platform[] = [
     slug: "experience-cloud",
     group: "customer",
     summary: "Portals and sites for customers, partners and communities.",
+    typicalWork:
+      "Customer and partner portals, self-service sites, and secure access to Salesforce data for people outside your company.",
     status: "confirmed",
   },
   {
@@ -50,6 +61,8 @@ export const platforms: readonly Platform[] = [
     slug: "marketing-cloud",
     group: "customer",
     summary: "Customer journeys, campaigns and marketing engagement.",
+    typicalWork:
+      "Customer journeys, audience segmentation, campaign data, and the connection between marketing and sales data.",
     status: "confirmed",
   },
   {
@@ -58,6 +71,8 @@ export const platforms: readonly Platform[] = [
     slug: "field-service",
     group: "customer",
     summary: "Scheduling, dispatch and work carried out in the field.",
+    typicalWork:
+      "Work orders, scheduling and dispatch, the mobile experience for technicians, and asset and service history.",
     status: "confirmed",
   },
   {
@@ -66,6 +81,8 @@ export const platforms: readonly Platform[] = [
     slug: "data-cloud",
     group: "data-ai",
     summary: "Customer data unified across systems, ready for analytics and AI.",
+    typicalWork:
+      "Connecting data sources, unifying customer profiles, and making that data usable in segments, automation and AI.",
     status: "confirmed",
   },
   {
@@ -74,6 +91,8 @@ export const platforms: readonly Platform[] = [
     slug: "agentforce",
     group: "data-ai",
     summary: "AI agents that work with Salesforce data and business processes.",
+    typicalWork:
+      "Finding the right use cases, building agents and their actions, and grounding them in trusted Salesforce data.",
     status: "confirmed",
   },
 ];

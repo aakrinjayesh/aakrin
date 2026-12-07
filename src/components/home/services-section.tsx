@@ -1,3 +1,4 @@
+import { Cta } from "@/components/cta/cta";
 import { Section } from "@/components/layout/section";
 import { SectionHeader } from "@/components/layout/section-header";
 import { MetaLabel, indexLabel } from "@/components/ui/meta-label";
@@ -5,8 +6,28 @@ import { servicesSection } from "@/content/home";
 import { lifecycleStages, services } from "@/content/services";
 import { confirmed } from "@/content/types";
 
+/** Homepage services section. `pageLink` adds a link to the full /services/ page. */
+export function ServicesSection({ pageLink = false }: { pageLink?: boolean }) {
+  return (
+    <Section id="services" aria-labelledby="services-title">
+      <SectionHeader
+        id="services-title"
+        eyebrow={servicesSection.eyebrow}
+        title={servicesSection.title}
+        description={<p>{servicesSection.description}</p>}
+      />
+      <ServiceLifecycle />
+      {pageLink && (
+        <div className="mt-8">
+          <Cta kind="exploreServices" />
+        </div>
+      )}
+    </Section>
+  );
+}
+
 /** Services organised by the approved lifecycle: each stage lists the services that deliver it. */
-export function ServicesSection() {
+export function ServiceLifecycle() {
   const confirmedServices = new Map(confirmed(services).map((service) => [service.id, service]));
   const stages = lifecycleStages
     .map((stage) => ({
@@ -16,14 +37,7 @@ export function ServicesSection() {
     .filter((stage) => stage.services.length > 0);
 
   return (
-    <Section id="services" aria-labelledby="services-title">
-      <SectionHeader
-        id="services-title"
-        eyebrow={servicesSection.eyebrow}
-        title={servicesSection.title}
-        description={<p>{servicesSection.description}</p>}
-      />
-
+    <>
       {/* Lifecycle at a glance; the list below carries the same stages for assistive tech */}
       <div
         aria-hidden="true"
@@ -63,6 +77,6 @@ export function ServicesSection() {
           </li>
         ))}
       </ol>
-    </Section>
+    </>
   );
 }

@@ -12,7 +12,7 @@ import { site } from "@/content/site";
 import { env } from "@/lib/env";
 import { features } from "@/lib/features";
 import { webToLeadConfig } from "@/lib/leads/config";
-import { defaultDescription, defaultTitle } from "@/lib/seo/metadata";
+import { defaultDescription, defaultTitle, ogImage } from "@/lib/seo/metadata";
 import { organizationJsonLd } from "@/lib/seo/structured-data";
 import "./globals.css";
 
@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   description: defaultDescription,
   applicationName: site.name,
   icons: { icon: "/favicon.svg" },
+  // Pages without their own pageMetadata() (/start/, 404) still share the default image
+  openGraph: { siteName: site.name, locale: "en_US", images: [ogImage] },
+  twitter: { card: "summary_large_image", images: [ogImage] },
   robots: env.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
 };
 

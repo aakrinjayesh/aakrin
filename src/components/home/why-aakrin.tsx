@@ -1,10 +1,14 @@
+import { Cta } from "@/components/cta/cta";
 import { Section } from "@/components/layout/section";
 import { SectionHeader } from "@/components/layout/section-header";
 import { MetaLabel, indexLabel } from "@/components/ui/meta-label";
 import { differentiators, whySection } from "@/content/home";
 
-/** "Why Aakrin": the engineering advantage. Target of the "Why Aakrin" nav link (#about). */
-export function WhyAakrin() {
+/**
+ * "Why Aakrin": the engineering advantage. Also used on /about/. `pageLink` adds a link to
+ * the /about/ page (homepage only).
+ */
+export function WhyAakrin({ pageLink = false }: { pageLink?: boolean }) {
   return (
     <Section id="about" tone="ink" aria-labelledby="about-title">
       <SectionHeader
@@ -26,6 +30,11 @@ export function WhyAakrin() {
           </li>
         ))}
       </ul>
+      {pageLink && (
+        <div className="mt-10">
+          <Cta kind="aboutAakrin" className="text-accent hover:text-on-dark" />
+        </div>
+      )}
     </Section>
   );
 }

@@ -1,3 +1,4 @@
+import { Cta } from "@/components/cta/cta";
 import { Section } from "@/components/layout/section";
 import { SectionHeader } from "@/components/layout/section-header";
 import { MetaLabel, indexLabel } from "@/components/ui/meta-label";
@@ -5,8 +6,8 @@ import { industriesSection } from "@/content/home";
 import { industries } from "@/content/industries";
 import { confirmed } from "@/content/types";
 
-/** Confirmed priority industries only. */
-export function IndustriesSection() {
+/** Confirmed industries only. `pageLink` adds a link to the /industries/ page. */
+export function IndustriesSection({ pageLink = false }: { pageLink?: boolean }) {
   const list = confirmed(industries);
   if (list.length === 0) return null;
 
@@ -30,6 +31,11 @@ export function IndustriesSection() {
           </li>
         ))}
       </ul>
+      {pageLink && (
+        <div className="mt-8">
+          <Cta kind="exploreIndustries" />
+        </div>
+      )}
     </Section>
   );
 }

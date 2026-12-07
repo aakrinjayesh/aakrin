@@ -12,7 +12,7 @@ import { features } from "@/lib/features";
 export const metadata: Metadata = {
   title: quizCopy.dialogLabel,
   robots: { index: false, follow: true },
-  alternates: { canonical: "/start" },
+  alternates: { canonical: "/start/" },
 };
 
 export default function StartPage() {

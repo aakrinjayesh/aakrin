@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { OPEN_QUIZ_EVENT } from "@/components/cta/enquire-button";
 import type { NavItem } from "@/content/navigation";
@@ -19,11 +20,19 @@ type PrimaryNavProps = {
 // Must match --breakpoint-nav in globals.css
 const NAV_BREAKPOINT = "(min-width: 75rem)";
 
+/** A nav item is current when it links to the page being viewed (homepage anchors never are). */
+function isCurrent(pathname: string | null, href: string): boolean {
+  if (!pathname || href.includes("#")) return false;
+  const normalize = (path: string) => path.replace(/\/+$/, "") || "/";
+  return normalize(pathname) === normalize(href);
+}
+
 /** Main navigation: inline on wide screens, a disclosure panel below that. */
 export function PrimaryNav({ items, desktopActions, barActions, menuActions }: PrimaryNavProps) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+  const pathname = usePathname();
 
   // Opening the quiz from a menu CTA closes the menu behind it
   useEffect(() => {
@@ -96,7 +105,8 @@ export function PrimaryNav({ items, desktopActions, barActions, menuActions }: P
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="block border-b border-line px-1 py-3.5 text-md font-medium text-ink no-underline hover:text-accent-strong nav:rounded-md nav:border-0 nav:px-3 nav:py-2.5 nav:text-sm nav:hover:bg-canvas nav:hover:text-ink"
+                aria-current={isCurrent(pathname, item.href) ? "page" : undefined}
+                className="block border-b border-line px-1 py-3.5 text-md font-medium text-ink no-underline hover:text-accent-strong aria-[current=page]:text-accent-strong nav:rounded-md nav:border-0 nav:px-3 nav:py-2.5 nav:text-sm nav:hover:bg-canvas nav:hover:text-ink nav:aria-[current=page]:bg-canvas"
                 onClick={() => setOpen(false)}
               >
                 {item.label}

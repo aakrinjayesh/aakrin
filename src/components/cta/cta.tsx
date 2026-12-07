@@ -19,6 +19,8 @@ export type CtaPlacement =
   | "header"
   | "header_menu"
   | "hero"
+  /** Top of a section page (/services/ etc.). Uses the hero CTA events; the page URL tells them apart. */
+  | "page_header"
   | "audience_partner"
   | "audience_business"
   | "qualification"

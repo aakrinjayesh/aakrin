@@ -10,6 +10,11 @@ export const ONBOARDING_SOUND_KEY = "aakrin_onboarding_sound";
 /** Added to <html> before first paint when the onboarding should open on load. */
 export const ONBOARDING_PENDING_CLASS = "onb-pending";
 
+/** The onboarding page. Pages are exported with a trailing slash (/start/), so accept both. */
+export function isStartPath(pathname: string | null): boolean {
+  return pathname === "/start" || pathname === "/start/";
+}
+
 /**
  * Runs in <head> before the page paints, so the homepage never flashes behind the
  * onboarding. Opens on every visit to "/" (product decision 2026-10-09: Nova is the default
@@ -20,5 +25,5 @@ export const ONBOARDING_PENDING_CLASS = "onb-pending";
 export const onboardingPrePaintScript = `(function(){try{
 var d=document.documentElement,p=location.pathname,f=/[?&]onboarding=1/.test(location.search);
 var bot=/bot|crawler|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent);
-if(f||p==="/start"||(p==="/"&&!bot))d.classList.add(${JSON.stringify(ONBOARDING_PENDING_CLASS)});
+if(f||/^\\/start\\/?$/.test(p)||(p==="/"&&!bot))d.classList.add(${JSON.stringify(ONBOARDING_PENDING_CLASS)});
 }catch(e){}})();`;

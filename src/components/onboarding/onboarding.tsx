@@ -24,7 +24,12 @@ import { emptyEnquiry, type EnquiryField, type EnquiryValues } from "@/lib/leads
 import { NovaAvatar, PlaneBack, PlaneFront } from "./nova-avatar";
 import { NovaEngine, type StagePhase } from "./nova-engine";
 import { NovaVoice } from "./nova-voice";
-import { ONBOARDING_PENDING_CLASS, ONBOARDING_SEEN_KEY, ONBOARDING_SOUND_KEY } from "./storage";
+import {
+  isStartPath,
+  ONBOARDING_PENDING_CLASS,
+  ONBOARDING_SEEN_KEY,
+  ONBOARDING_SOUND_KEY,
+} from "./storage";
 
 type Phase = StagePhase;
 const STEP_OF: Partial<Record<Phase, 1 | 2 | 3>> = { q1: 1, q2: 2, q3: 3 };
@@ -412,7 +417,7 @@ export function Onboarding({ config }: { config: WebToLeadConfig }) {
     if (root.classList.contains(ONBOARDING_PENDING_CLASS)) {
       const from = /[?&]onboarding=1/.test(window.location.search)
         ? "url"
-        : window.location.pathname === "/start"
+        : isStartPath(window.location.pathname)
           ? "start_page"
           : "page_load";
       frame = requestAnimationFrame(() => openOnboarding(from, { pageLoad: true }));
@@ -442,7 +447,7 @@ export function Onboarding({ config }: { config: WebToLeadConfig }) {
     if (phase === "intro" || phase === "greeting" || phase === "done") enterPhase("intro");
     setOpen(false);
     setLeaving(false);
-    if (pathname === "/start") router.push("/");
+    if (isStartPath(pathname)) router.push("/");
     else returnFocusRef.current?.focus?.();
   }
 

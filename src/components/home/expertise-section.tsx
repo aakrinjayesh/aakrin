@@ -1,3 +1,4 @@
+import { Cta } from "@/components/cta/cta";
 import { Section } from "@/components/layout/section";
 import { SectionHeader } from "@/components/layout/section-header";
 import { MetaLabel } from "@/components/ui/meta-label";
@@ -12,7 +13,7 @@ const groupLayout: Record<PlatformGroup, string> = {
 };
 
 /** Salesforce platforms: where Aakrin's services apply. Separate from the services list. */
-export function ExpertiseSection() {
+export function ExpertiseSection({ pageLink = false }: { pageLink?: boolean }) {
   const list = confirmed(platforms);
   const groups = (Object.keys(platformGroups) as PlatformGroup[])
     .map((group) => ({ group, items: list.filter((platform) => platform.group === group) }))
@@ -49,6 +50,11 @@ export function ExpertiseSection() {
           </div>
         ))}
       </div>
+      {pageLink && (
+        <div className="mt-8">
+          <Cta kind="exploreExpertise" />
+        </div>
+      )}
     </Section>
   );
 }

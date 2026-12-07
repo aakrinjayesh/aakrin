@@ -2,7 +2,8 @@ import type { Fact, ImageAsset } from "./types";
 
 // Client logos (docs/07-HOMEPAGE.md), shown in this order. List, logo files and display
 // permission confirmed by the product owner on 2026-10-12; it replaces the earlier list.
-// Logo width/height are the files' own dimensions (the viewBox for SVGs).
+// Logo width/height are the files' own dimensions (the viewBox for SVGs). Raster logos are
+// pre-sized to fit 280x112 (2x the largest display size, 140x56) to keep page weight down.
 
 export interface Client extends Fact {
   id: string;
@@ -33,14 +34,14 @@ export const clients: readonly Client[] = [
     name: "Absyz",
     status: "confirmed",
     note: CONFIRMED,
-    logo: { src: "/clients/absyz.png", width: 252, height: 121 },
+    logo: { src: "/clients/absyz.png", width: 233, height: 112 },
   },
   {
     id: "freedom-consulting",
     name: "Freedom Consulting Inc",
     status: "confirmed",
     note: CONFIRMED,
-    logo: { src: "/clients/freedom-consulting.webp", width: 600, height: 161 },
+    logo: { src: "/clients/freedom-consulting.png", width: 280, height: 75 },
   },
   {
     id: "cloud-analogy",
@@ -54,7 +55,7 @@ export const clients: readonly Client[] = [
     name: "Cloud Intellect",
     status: "confirmed",
     note: CONFIRMED,
-    logo: { src: "/clients/cloud-intellect.png", width: 357, height: 141 },
+    logo: { src: "/clients/cloud-intellect.png", width: 280, height: 111 },
   },
   {
     id: "hic-global",
@@ -75,42 +76,42 @@ export const clients: readonly Client[] = [
     name: "Zordial",
     status: "confirmed",
     note: CONFIRMED,
-    logo: { src: "/clients/zordial.png", width: 972, height: 751 },
+    logo: { src: "/clients/zordial.png", width: 145, height: 112 },
   },
   {
     id: "rapidflow",
     name: "Rapidflow",
     status: "confirmed",
     note: CONFIRMED_ADDED,
-    logo: { src: "/clients/rapidflow.webp", width: 2048, height: 1046 },
+    logo: { src: "/clients/rapidflow.png", width: 219, height: 112 },
   },
   {
     id: "mouri-tech",
     name: "MOURI Tech",
     status: "confirmed",
     note: CONFIRMED_ADDED,
-    logo: { src: "/clients/mouri-tech.png", width: 989, height: 203 },
+    logo: { src: "/clients/mouri-tech.png", width: 280, height: 57 },
   },
   {
     id: "infoglen",
     name: "Infoglen",
     status: "confirmed",
     note: CONFIRMED_ADDED,
-    logo: { src: "/clients/infoglen.png", width: 1000, height: 535 },
+    logo: { src: "/clients/infoglen.png", width: 209, height: 112 },
   },
   {
     id: "emudhra",
     name: "eMudhra",
     status: "confirmed",
     note: CONFIRMED_ADDED,
-    logo: { src: "/clients/emudhra.svg", width: 367, height: 100 },
+    logo: { src: "/clients/emudhra.png", width: 280, height: 77 },
   },
   {
     id: "crossdoor",
     name: "Crossdoor",
     status: "confirmed",
     note: CONFIRMED_ADDED,
-    logo: { src: "/clients/crossdoor.webp", width: 517, height: 100 },
+    logo: { src: "/clients/crossdoor.png", width: 280, height: 54 },
   },
   {
     id: "tekshiras",
@@ -124,6 +125,6 @@ export const clients: readonly Client[] = [
     name: "Wildnet Technologies",
     status: "confirmed",
     note: `${CONFIRMED_ADDED} The supplied wildnet.webp has white "NET" text for dark backgrounds; this copy recolours it dark grey.`,
-    logo: { src: "/clients/wildnet-on-light.webp", width: 458, height: 114 },
+    logo: { src: "/clients/wildnet-on-light.png", width: 280, height: 70 },
   },
 ];

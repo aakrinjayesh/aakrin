@@ -6,6 +6,11 @@ import type { Fact } from "./types";
 export interface Service extends Fact {
   id: string;
   title: string;
+  /**
+   * One sentence on what the service covers (shown on /services/). Describes the work, never
+   * past projects or outcomes. Drafted 2026-12-07 for the services page: needs product review.
+   */
+  summary: string;
   /** Future dedicated page (docs/03, docs/09). Pages are not built yet. */
   slug?: string;
 }
@@ -14,52 +19,92 @@ export const services: readonly Service[] = [
   {
     id: "consulting",
     title: "Salesforce Consulting",
+    summary:
+      "Assessing your current Salesforce org, processes and goals, and shaping a practical plan for what to build, fix or change.",
     slug: "salesforce-consulting",
     status: "confirmed",
   },
   {
     id: "implementation",
     title: "Salesforce Implementation",
+    summary:
+      "Setting Salesforce up for your teams: configuration, data model, security, user access and go-live.",
     slug: "salesforce-implementation",
     status: "confirmed",
   },
-  { id: "customization", title: "Salesforce Customization", status: "confirmed" },
+  {
+    id: "customization",
+    title: "Salesforce Customization",
+    summary:
+      "Tailoring objects, fields, page layouts and flows so Salesforce matches the way your teams actually work.",
+    status: "confirmed",
+  },
   {
     id: "development",
     title: "Salesforce Development",
+    summary:
+      "Building custom functionality with Apex, Lightning Web Components and the Salesforce APIs when configuration isn't enough.",
     slug: "salesforce-development",
     status: "confirmed",
   },
   {
     id: "integration",
     title: "Salesforce Integration",
+    summary:
+      "Connecting Salesforce with ERP, finance, marketing and other business systems so data moves between them reliably.",
     slug: "salesforce-integration",
     status: "confirmed",
   },
-  { id: "data-migration", title: "Data Migration", slug: "data-migration", status: "confirmed" },
+  {
+    id: "data-migration",
+    title: "Data Migration",
+    summary:
+      "Moving data from spreadsheets, legacy CRMs and other systems into Salesforce, mapped, cleaned and validated.",
+    slug: "data-migration",
+    status: "confirmed",
+  },
   {
     id: "automation",
     title: "Process Automation",
+    summary:
+      "Automating business processes inside Salesforce, such as approvals, assignments and follow-ups, so fewer steps depend on manual work.",
     status: "confirmed",
     note: "Salesforce business-process automation only (Stage 2 brief, lifecycle stage 'Automate'). Not generic automation.",
   },
-  { id: "optimization", title: "Salesforce Optimization", status: "confirmed" },
+  {
+    id: "optimization",
+    title: "Salesforce Optimization",
+    summary:
+      "Improving the performance, usability and adoption of an existing org, and cleaning up what has built up over time.",
+    status: "confirmed",
+  },
   {
     id: "support",
     title: "Salesforce Support & Maintenance",
+    summary:
+      "Ongoing admin, fixes and enhancements that keep Salesforce maintained and evolving as the business changes.",
     slug: "salesforce-support",
     status: "confirmed",
   },
-  { id: "lightning-migration", title: "Lightning Migration", status: "confirmed" },
+  {
+    id: "lightning-migration",
+    title: "Lightning Migration",
+    summary:
+      "Moving orgs still on Salesforce Classic to Lightning Experience, including pages, components and the user rollout.",
+    status: "confirmed",
+  },
   {
     id: "appexchange",
     title: "AppExchange Development",
+    summary: "Salesforce development related to AppExchange apps and managed packages.",
     status: "confirmed",
     note: "Spec: 'AppExchange-related development/services'; exact packaging TBD.",
   },
   {
     id: "agentforce",
     title: "Agentforce & AI",
+    summary:
+      "Planning, building and connecting Agentforce agents to your Salesforce data and business processes.",
     slug: "agentforce",
     status: "confirmed",
     note: "Capability is confirmed; specific delivered Agentforce work is not. Do not claim projects.",
@@ -67,6 +112,8 @@ export const services: readonly Service[] = [
   {
     id: "data-cloud",
     title: "Data Cloud Services",
+    summary:
+      "Bringing customer data from different systems together in Data Cloud, ready for analytics, automation and AI.",
     slug: "data-cloud",
     status: "confirmed",
     note: "Capability is confirmed; specific delivered Data Cloud work is not. Do not claim projects.",

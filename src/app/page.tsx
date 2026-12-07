@@ -27,10 +27,10 @@ export default function HomePage() {
       <Hero />
       <AudiencePaths />
       <ClientLogos />
-      <ServicesSection />
-      <ExpertiseSection />
-      <WhyAakrin />
-      <IndustriesSection />
+      <ServicesSection pageLink />
+      <ExpertiseSection pageLink />
+      <WhyAakrin pageLink />
+      <IndustriesSection pageLink />
       <ResultsSection />
       <HowWeWork />
       <EnquirySection />

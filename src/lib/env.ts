@@ -24,7 +24,11 @@ function jsonRecord(value: string | undefined): Record<string, string> {
 
 export const env = {
   siteUrl: (optional(process.env.SITE_URL) ?? "https://aakrin.com").replace(/\/+$/, ""),
-  allowIndexing: process.env.ALLOW_INDEXING === "true",
+  /**
+   * On unless ALLOW_INDEXING is exactly "false", so the production build is indexable without
+   * any host setting. Set ALLOW_INDEXING=false locally and on preview/test deployments.
+   */
+  allowIndexing: process.env.ALLOW_INDEXING !== "false",
   clarityProjectId: optional(process.env.CLARITY_PROJECT_ID),
   apolloAppId: optional(process.env.APOLLO_APP_ID),
   featureQuiz: process.env.FEATURE_QUIZ === "true",

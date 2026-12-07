@@ -1,15 +1,15 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
+import { ogImage } from "@/lib/seo/metadata";
 
-// Default social sharing image: a text card in brand colours (no stock photography).
-export const alt = "Aakrin: Salesforce engineering for consulting partners and businesses";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+// Default social sharing image (/og.png): a text card in brand colours, no stock photography.
+// A route handler rather than the opengraph-image file convention so the exported file keeps
+// its .png extension: static hosts then send Content-Type image/png without any header rule.
 
 // Generated once at build time (static export)
 export const dynamic = "force-static";
 
-export default function OpengraphImage() {
+export function GET() {
   return new ImageResponse(
     <div
       style={{
@@ -44,6 +44,6 @@ export default function OpengraphImage() {
         </div>
       </div>
     </div>,
-    size,
+    { width: ogImage.width, height: ogImage.height },
   );
 }
