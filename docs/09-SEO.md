@@ -73,6 +73,7 @@ Implement:
 - Open Graph metadata
 - sitemap
 - robots.txt
+- llms.txt (llmstxt.org format: a Markdown summary of the site for AI tools, generated at build time from the confirmed content in `src/content`)
 - structured data where appropriate
 - descriptive internal links
 - optimized images
