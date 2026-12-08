@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { OPEN_QUIZ_EVENT, type OpenQuizDetail } from "@/components/cta/enquire-button";
 import { EnquiryForm } from "@/components/enquiry/enquiry-form";
 import { ChoiceGroup } from "@/components/quiz/choice-group";
 import { buttonClasses } from "@/components/ui/button-styles";
@@ -83,15 +82,20 @@ function writeStorage(key: string, value: string) {
   }
 }
 
+/** A request to open the onboarding. A new id means a new request, even from the same button. */
+export type OpenRequest = { id: number; placement: string; pageLoad: boolean };
+
 /**
  * Full-screen onboarding with Nova (the qualification quiz): situation → requirement →
- * enquiry form. Shown automatically on every visit to "/" (decided before first paint by
- * the inline script in the root layout), at /start, and from "Tell us what you need".
- * "Skip & explore website" is always available.
+ * enquiry form. Opened from "Tell us what you need", and on load at /start and with
+ * ?onboarding=1. "Skip & explore website" is always available.
+ *
+ * Not imported directly: OnboardingLauncher loads this code on the first request (or when a
+ * visitor points at a button that opens it), so pages don't pay for Nova until he's wanted.
  *
  * This component owns the conversation; Nova's movement on the stage lives in NovaEngine.
  */
-export function Onboarding({ config }: { config: WebToLeadConfig }) {
+export function Onboarding({ config, request }: { config: WebToLeadConfig; request: OpenRequest }) {
   const router = useRouter();
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -410,29 +414,15 @@ export function Onboarding({ config }: { config: WebToLeadConfig }) {
     [newRun, phase, resume, runFlow],
   );
 
-  // Open on every visit to "/" and at /start (flagged before first paint), and from CTAs
+  // Each new request from the launcher (a CTA click, or /start and ?onboarding=1 on load)
   useEffect(() => {
-    const root = document.documentElement;
-    let frame = 0;
-    if (root.classList.contains(ONBOARDING_PENDING_CLASS)) {
-      const from = /[?&]onboarding=1/.test(window.location.search)
-        ? "url"
-        : isStartPath(window.location.pathname)
-          ? "start_page"
-          : "page_load";
-      frame = requestAnimationFrame(() => openOnboarding(from, { pageLoad: true }));
-    }
+    const frame = requestAnimationFrame(() =>
+      openOnboarding(request.placement, { pageLoad: request.pageLoad }),
+    );
     return () => cancelAnimationFrame(frame);
-    // Once, on first load
+    // Only when a new request arrives, not when openOnboarding changes with the phase
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    const onOpen = (event: Event) =>
-      openOnboarding((event as CustomEvent<OpenQuizDetail>).detail.placement);
-    window.addEventListener(OPEN_QUIZ_EVENT, onOpen);
-    return () => window.removeEventListener(OPEN_QUIZ_EVENT, onOpen);
-  }, [openOnboarding]);
+  }, [request.id]);
 
   function close() {
     if (phase === "intro" || phase === "greeting" || phase === "q1")
@@ -773,165 +763,156 @@ export function Onboarding({ config }: { config: WebToLeadConfig }) {
     "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-semibold text-ink hover:border-ink";
 
   return (
-    <>
-      {/* Pre-paint cover: hides the homepage on load until the dialog is showing */}
-      <div aria-hidden="true" className="onb-cover fixed inset-0 z-[90] hidden" />
-
-      <dialog
-        ref={dialogRef}
-        tabIndex={-1}
-        aria-labelledby={headingId}
-        onCancel={(event) => {
-          event.preventDefault();
-          close();
-        }}
-        className={cn(
-          "onb-dialog m-0 h-dvh max-h-none w-full max-w-none overflow-hidden p-0 text-body backdrop:bg-transparent focus:outline-none",
-          leaving && "onb-leaving",
-        )}
-      >
-        <div ref={stageRef} className="onb-sky relative h-full overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div ref={skyRef} className="absolute -inset-8 will-change-transform">
-              <span className="nova-cloud nova-c1" />
-              <span className="nova-cloud nova-c2" />
-              <span className="nova-cloud nova-c3" />
-              <span className="nova-cloud nova-c4" />
-            </div>
-          </div>
-
-          <header className="relative z-40 mx-auto flex w-full max-w-site items-center justify-between gap-3 px-(--gutter) py-3">
-            <Image
-              src={site.logo.src}
-              width={site.logo.width}
-              height={site.logo.height}
-              alt={site.name}
-              className="h-6 w-auto sm:h-8"
-            />
-            <div ref={navRef} className="flex items-center gap-1.5 sm:gap-2">
-              <button
-                ref={soundButtonRef}
-                type="button"
-                onClick={toggleSound}
-                aria-pressed={soundOn}
-                className={cn(
-                  iconButton,
-                  needsTap &&
-                    soundOn &&
-                    "onb-tap border-accent-strong bg-accent-strong text-white hover:border-accent-strong",
-                )}
-              >
-                <span aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
-                {needsTap && soundOn ? (
-                  <span className="max-sm:sr-only">{onboardingCopy.tapToHear}</span>
-                ) : (
-                  <span className="sr-only">{onboardingCopy.sound}</span>
-                )}
-              </button>
-              <button type="button" onClick={replay} className={iconButton}>
-                <span aria-hidden="true">↻</span>
-                <span className="max-sm:sr-only">{onboardingCopy.replay}</span>
-              </button>
-              <button
-                type="button"
-                onClick={close}
-                aria-label={onboardingCopy.skip}
-                // Primary so the way out is never hard to find
-                className={buttonClasses({ size: "sm", className: "whitespace-nowrap" })}
-              >
-                <span className="sm:hidden">{onboardingCopy.skipShort}</span>
-                <span className="max-sm:hidden">{onboardingCopy.skip}</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </header>
-
-          <canvas ref={canvasRef} aria-hidden="true" className="nova-fireworks" />
-
-          {/* Stage: Nova and the paper plane (positioned by the engine) */}
-          <div ref={flyerRef} aria-hidden="true" className="nova-flyer">
-            <div ref={shadowRef} className="nova-shadow" />
-            <PlaneBack planeRef={planeBackRef} />
-            <div ref={agentRef} className={cn("nova-agent", talking && "nova-talking")}>
-              <NovaAvatar />
-            </div>
-            <PlaneFront planeRef={planeFrontRef} />
-            <div ref={trailRef} className="nova-trail" />
-          </div>
-
-          {/* Speech bubble: Nova's line, then the answers / enquiry form for the current step */}
-          <div
-            ref={cardRef}
-            data-visible={bubbleVisible}
-            className={cn(
-              "onb-bubble rounded-card border border-line bg-surface p-5 shadow-[0_24px_60px_-28px_rgba(22,19,29,0.45)] sm:p-6",
-              bubbleVisible ? "onb-bubble-in" : "invisible opacity-0",
-            )}
-          >
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <MetaLabel tone="accent" className="flex items-center gap-2">
-                <span aria-hidden="true" className="size-2 rounded-[2px] bg-accent" />
-                {onboardingCopy.guideName}
-                <span aria-hidden="true" className={cn("onb-voice-bars", talking && "on")}>
-                  <span />
-                  <span />
-                  <span />
-                </span>
-              </MetaLabel>
-              {step && (
-                <MetaLabel className="whitespace-nowrap">
-                  Step {step} of {quizSteps.length} · {quizSteps[step - 1]}
-                </MetaLabel>
-              )}
-            </div>
-
-            {progress > 0 && (
-              <div aria-hidden="true" className="onb-progress mb-4 grid grid-cols-3 gap-1.5">
-                {quizSteps.map((label, index) => (
-                  <span
-                    key={label}
-                    data-on={progress > index}
-                    className="h-1 rounded-full bg-line"
-                  />
-                ))}
-              </div>
-            )}
-
-            <h2
-              ref={headingRef}
-              id={headingId}
-              tabIndex={-1}
-              className="text-xl leading-snug [text-wrap:wrap] focus:outline-none sm:text-2xl"
-            >
-              <span className="sr-only">
-                {step ? `Step ${step} of ${quizSteps.length}: ${quizSteps[step - 1]}. ` : ""}
-                {message}
-              </span>
-              <span aria-hidden="true">
-                {typed}
-                {typed !== message && <span className="onb-caret" />}
-              </span>
-            </h2>
-            <p aria-live="polite" className="sr-only">
-              {announcement}
-            </p>
-
-            {body && <div className="mt-4 grid animate-quiz-step gap-4">{body}</div>}
-
-            {ready && (phase === "q2" || phase === "q3") && (
-              <div className="mt-5 flex items-center border-t border-line pt-4">
-                <button
-                  type="button"
-                  onClick={goBack}
-                  className={buttonClasses({ variant: "secondary", size: "sm" })}
-                >
-                  <span aria-hidden="true">←</span> {onboardingCopy.back}
-                </button>
-              </div>
-            )}
+    <dialog
+      ref={dialogRef}
+      tabIndex={-1}
+      aria-labelledby={headingId}
+      onCancel={(event) => {
+        event.preventDefault();
+        close();
+      }}
+      className={cn(
+        "onb-dialog m-0 h-dvh max-h-none w-full max-w-none overflow-hidden p-0 text-body backdrop:bg-transparent focus:outline-none",
+        leaving && "onb-leaving",
+      )}
+    >
+      <div ref={stageRef} className="onb-sky relative h-full overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div ref={skyRef} className="absolute -inset-8 will-change-transform">
+            <span className="nova-cloud nova-c1" />
+            <span className="nova-cloud nova-c2" />
+            <span className="nova-cloud nova-c3" />
+            <span className="nova-cloud nova-c4" />
           </div>
         </div>
-      </dialog>
-    </>
+
+        <header className="relative z-40 mx-auto flex w-full max-w-site items-center justify-between gap-3 px-(--gutter) py-3">
+          <Image
+            src={site.logo.src}
+            width={site.logo.width}
+            height={site.logo.height}
+            alt={site.name}
+            className="h-6 w-auto sm:h-8"
+          />
+          <div ref={navRef} className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              ref={soundButtonRef}
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={soundOn}
+              className={cn(
+                iconButton,
+                needsTap &&
+                  soundOn &&
+                  "onb-tap border-accent-strong bg-accent-strong text-white hover:border-accent-strong",
+              )}
+            >
+              <span aria-hidden="true">{soundOn ? "🔊" : "🔇"}</span>
+              {needsTap && soundOn ? (
+                <span className="max-sm:sr-only">{onboardingCopy.tapToHear}</span>
+              ) : (
+                <span className="sr-only">{onboardingCopy.sound}</span>
+              )}
+            </button>
+            <button type="button" onClick={replay} className={iconButton}>
+              <span aria-hidden="true">↻</span>
+              <span className="max-sm:sr-only">{onboardingCopy.replay}</span>
+            </button>
+            <button
+              type="button"
+              onClick={close}
+              aria-label={onboardingCopy.skip}
+              // Primary so the way out is never hard to find
+              className={buttonClasses({ size: "sm", className: "whitespace-nowrap" })}
+            >
+              <span className="sm:hidden">{onboardingCopy.skipShort}</span>
+              <span className="max-sm:hidden">{onboardingCopy.skip}</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </header>
+
+        <canvas ref={canvasRef} aria-hidden="true" className="nova-fireworks" />
+
+        {/* Stage: Nova and the paper plane (positioned by the engine) */}
+        <div ref={flyerRef} aria-hidden="true" className="nova-flyer">
+          <div ref={shadowRef} className="nova-shadow" />
+          <PlaneBack planeRef={planeBackRef} />
+          <div ref={agentRef} className={cn("nova-agent", talking && "nova-talking")}>
+            <NovaAvatar />
+          </div>
+          <PlaneFront planeRef={planeFrontRef} />
+          <div ref={trailRef} className="nova-trail" />
+        </div>
+
+        {/* Speech bubble: Nova's line, then the answers / enquiry form for the current step */}
+        <div
+          ref={cardRef}
+          data-visible={bubbleVisible}
+          className={cn(
+            "onb-bubble rounded-card border border-line bg-surface p-5 shadow-[0_24px_60px_-28px_rgba(22,19,29,0.45)] sm:p-6",
+            bubbleVisible ? "onb-bubble-in" : "invisible opacity-0",
+          )}
+        >
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <MetaLabel tone="accent" className="flex items-center gap-2">
+              <span aria-hidden="true" className="size-2 rounded-[2px] bg-accent" />
+              {onboardingCopy.guideName}
+              <span aria-hidden="true" className={cn("onb-voice-bars", talking && "on")}>
+                <span />
+                <span />
+                <span />
+              </span>
+            </MetaLabel>
+            {step && (
+              <MetaLabel className="whitespace-nowrap">
+                Step {step} of {quizSteps.length} · {quizSteps[step - 1]}
+              </MetaLabel>
+            )}
+          </div>
+
+          {progress > 0 && (
+            <div aria-hidden="true" className="onb-progress mb-4 grid grid-cols-3 gap-1.5">
+              {quizSteps.map((label, index) => (
+                <span key={label} data-on={progress > index} className="h-1 rounded-full bg-line" />
+              ))}
+            </div>
+          )}
+
+          <h2
+            ref={headingRef}
+            id={headingId}
+            tabIndex={-1}
+            className="text-xl leading-snug [text-wrap:wrap] focus:outline-none sm:text-2xl"
+          >
+            <span className="sr-only">
+              {step ? `Step ${step} of ${quizSteps.length}: ${quizSteps[step - 1]}. ` : ""}
+              {message}
+            </span>
+            <span aria-hidden="true">
+              {typed}
+              {typed !== message && <span className="onb-caret" />}
+            </span>
+          </h2>
+          <p aria-live="polite" className="sr-only">
+            {announcement}
+          </p>
+
+          {body && <div className="mt-4 grid animate-quiz-step gap-4">{body}</div>}
+
+          {ready && (phase === "q2" || phase === "q3") && (
+            <div className="mt-5 flex items-center border-t border-line pt-4">
+              <button
+                type="button"
+                onClick={goBack}
+                className={buttonClasses({ variant: "secondary", size: "sm" })}
+              >
+                <span aria-hidden="true">←</span> {onboardingCopy.back}
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </dialog>
   );
 }

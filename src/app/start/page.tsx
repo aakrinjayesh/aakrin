@@ -6,8 +6,9 @@ import { SectionHeader } from "@/components/layout/section-header";
 import { onboardingCopy, quizCopy } from "@/content/quiz";
 import { features } from "@/lib/features";
 
-// The onboarding page. The onboarding itself is a full-screen overlay (root layout) that
-// opens on load here; this page content is the no-JavaScript fallback underneath it.
+// The onboarding page: the link to give out (ads, emails, social posts) to send people straight
+// to Nova. The onboarding itself is a full-screen overlay (OnboardingLauncher in the root
+// layout) that opens on load here; this page content is the no-JavaScript fallback under it.
 // Not indexed and not in the sitemap: it is an interaction, not content.
 export const metadata: Metadata = {
   title: quizCopy.dialogLabel,

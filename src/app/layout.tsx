@@ -5,7 +5,7 @@ import { AttributionCapture } from "@/components/analytics/attribution-capture";
 import { ClickTracker } from "@/components/analytics/click-tracker";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { Onboarding } from "@/components/onboarding/onboarding";
+import { OnboardingLauncher } from "@/components/onboarding/onboarding-launcher";
 import { onboardingPrePaintScript } from "@/components/onboarding/storage";
 import { JsonLd } from "@/components/seo/json-ld";
 import { site } from "@/content/site";
@@ -49,8 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       {features.quiz && (
         <head>
-          {/* Runs before first paint: decides whether the onboarding opens on load (every
-              visit to "/", /start, ?onboarding=1) so the homepage never flashes behind it */}
+          {/* Runs before first paint: decides whether the onboarding opens on load (/start
+              and ?onboarding=1 only) so the page never flashes behind it */}
           <script dangerouslySetInnerHTML={{ __html: onboardingPrePaintScript }} />
         </head>
       )}
@@ -72,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {features.quiz && (
           <>
             <AttributionCapture />
-            <Onboarding config={webToLeadConfig()} />
+            <OnboardingLauncher config={webToLeadConfig()} />
           </>
         )}
       </body>

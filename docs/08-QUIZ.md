@@ -128,6 +128,18 @@ Approved by the product owner. This supersedes the "Do not auto-open the quiz on
 - Required contact fields: name, email, phone. Company is optional.
 - Analytics are unchanged (see 10-ANALYTICS.md); placement values include `page_load` (was `first_visit` before 2026-10-09), `start_page` and `url`.
 
+## Product decision: Nova opens on request (2026-12-08)
+
+Approved by the product owner. Supersedes the "opens automatically on every visit to the homepage" rule in the 2026-10-07 decision, and the crawler exception that came with it.
+
+- Every page, the homepage included, loads normally for every visitor. Nova no longer covers the homepage on load.
+- Nova opens when a visitor clicks **Tell us what you need** (header, hero, final CTA, and a small corner button that appears once the visitor scrolls past the hero; placement `corner`).
+- Nova still opens on load at **/start** and with **?onboarding=1** on any page, for ads, emails and social posts that should go straight to him.
+- Nova's code is loaded only when it is needed (on the first click, or when a visitor points at or tabs to a button that opens him), so pages no longer pay for him on every load.
+- Crawlers and visitors now get the same page; there is no bot-specific behaviour.
+- Why: a full-screen overlay on load hides the content Google ranks and is treated as an intrusive interstitial; showing it to people but not to Google risks being treated as cloaking; and Nova's script slowed every page even when he never opened.
+- Analytics: placement `page_load` is no longer sent; `corner` is new. `start_page` and `url` are unchanged.
+
 ## Product decision: problem-first questions (2026-10-12)
 
 Approved by the product owner. Supersedes the "Recommended structure" questions above. Visitors now start from the problem that brought them here, and step 2 narrows down the help they need. The partner/business split is no longer asked. The step 3 form is unchanged.
