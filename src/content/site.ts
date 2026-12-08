@@ -7,7 +7,7 @@ export const site = {
   /** Name used in the copyright line on every previous version of the site. */
   companyName: "Aakrin Consulting Services",
   email: "info@aakrin.com",
-  calendlyUrl: "https://calendly.com/akshat-shah-aakrin/new-meeting",
+  calendlyUrl: "https://calendly.com/aakrin/30min",
   linkedinUrl: "https://www.linkedin.com/company/aakrin",
   whatsapp: {
     display: "+91 72596 88052",
