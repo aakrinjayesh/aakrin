@@ -93,8 +93,8 @@ const supportService = {
 export const insights: readonly Insight[] = [
   {
     slug: "salesforce-for-outlook-retirement",
-    status: "unconfirmed",
-    note: "DRAFT 2026-12-09 for review (rewritten the same day in plainer, more conversational language at the user's request; facts and sources unchanged). Time-sensitive: after 30 January 2027, rewrite the opening, the date section and the plan in the past tense (and set updatedAt). Research: SERP for 'salesforce for outlook retirement' (google.co.in, 2026-12-09) and the top competing pages (SAASKOOL, Techila, Cirrus Insight, Affinity, ForgeX, Revenue Grid). help.salesforce.com renders client-side and could not be read directly, so official facts were confirmed through search-indexed Salesforce pages plus independent sources; see reviewItems.",
+    status: "confirmed",
+    note: "PUBLISHED 2026-12-11, approved by the team. Drafted 2026-12-09 (rewritten the same day in plainer, more conversational language at the user's request; facts and sources unchanged). Time-sensitive: after 30 January 2027, rewrite the opening, the date section and the plan in the past tense (and set updatedAt). Research: SERP for 'salesforce for outlook retirement' (google.co.in, 2026-12-09) and the top competing pages (SAASKOOL, Techila, Cirrus Insight, Affinity, ForgeX, Revenue Grid). help.salesforce.com renders client-side and could not be read directly, so official facts were confirmed through search-indexed Salesforce pages plus independent sources; see reviewItems. Date re-checked 2026-12-11 (still 30 January 2027; Salesforce Help article 000393445 reportedly updated 1 October 2026, so the article says 'late in 2026' rather than a month).",
     title: "Salesforce for Outlook retires on 30 January 2027. Here's what to do.",
     metaTitle: "Salesforce for Outlook Retirement: 30 Jan 2027 Checklist",
     metaDescription:
@@ -113,7 +113,7 @@ export const insights: readonly Insight[] = [
     intent: "commercial",
     audience:
       "Salesforce admins and IT/operations leads at orgs still on Salesforce for Outlook; consulting partners who look after several client orgs.",
-    publishedAt: "2026-12-09",
+    publishedAt: "2026-12-11",
     content: [
       {
         type: "h2",
@@ -132,7 +132,7 @@ export const insights: readonly Insight[] = [
       {
         type: "p",
         parts: [
-          "If that's sooner than you expected, you're not alone. The original date was December 2027. In September 2026, Salesforce moved it forward, first to 1 November 2026 and then to 30 January 2027 (",
+          "If that's sooner than you expected, you're not alone. The original date was December 2027. Late in 2026, Salesforce moved it forward, first to 1 November 2026 and then to 30 January 2027 (",
           { label: "here's how the date changed", href: DATE_HISTORY },
           ").",
         ],
@@ -397,7 +397,7 @@ export const insights: readonly Insight[] = [
       {
         type: "p",
         parts: [
-          "30 January 2027. It used to be December 2027, but Salesforce moved it forward in September 2026.",
+          "30 January 2027. It used to be December 2027, but Salesforce moved it forward late in 2026.",
         ],
       },
       { type: "h3", text: "Will we lose data that's already synced?" },

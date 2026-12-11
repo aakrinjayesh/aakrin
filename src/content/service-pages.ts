@@ -49,8 +49,8 @@ export interface ServicePage extends Fact {
 export const servicePages: readonly ServicePage[] = [
   {
     serviceId: "consulting",
-    status: "unconfirmed",
-    note: "DRAFT 2026-12-08 for product review; copy rewritten 2026-12-09 in plain, conversational language (same voice as the Insights articles) and aimed at 'salesforce consulting partner / company in Bangalore, India'. Built from confirmed sources only: the service summary (services.ts), positioning (docs/01), audiences, How we work, the homepage FAQ, the address in site.ts, and partner status confirmed by the team on 2026-12-08 (no tier, not on AppExchange yet). Check: the review areas and what-you-get list match how Aakrin actually runs consulting work. SERP check (playbook §4.3) for the target phrases is still pending.",
+    status: "confirmed",
+    note: "PUBLISHED 2026-12-11, approved by the team. Drafted 2026-12-08; copy rewritten 2026-12-09 in plain, conversational language (same voice as the Insights articles) and aimed at 'salesforce consulting partner / company in Bangalore, India'. Built from confirmed sources only: the service summary (services.ts), positioning (docs/01), audiences, How we work, the homepage FAQ, the address in site.ts, and partner status confirmed by the team on 2026-12-08 (no tier, not on AppExchange yet). Check: the review areas and what-you-get list match how Aakrin actually runs consulting work. SERP check (playbook §4.3) for the target phrases is still pending.",
     meta: {
       title: "Salesforce Consulting Partner in Bangalore, India",
       description:
