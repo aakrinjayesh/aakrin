@@ -3,25 +3,40 @@ import { SectionHeader } from "@/components/layout/section-header";
 import { JsonLd } from "@/components/seo/json-ld";
 import { RichText } from "@/components/ui/rich-text";
 import { faqSection, faqsFor } from "@/content/faq";
+import type { Inline } from "@/content/types";
 import { features } from "@/lib/features";
 import { faqJsonLd } from "@/lib/seo/structured-data";
 
-/**
- * Homepage FAQ. Native <details> disclosures: every answer is in the HTML (readable by search
- * engines and AI crawlers), keyboard accessible, and works without JavaScript.
- * Publishes FAQPage structured data for exactly the questions shown.
- */
-export function FaqSection() {
-  const items = faqsFor({ quiz: features.quiz });
+type FaqItem = { id: string; question: string; answer: readonly Inline[] };
+type FaqCopy = { eyebrow: string; title: string; description?: string };
 
+/**
+ * FAQ: the homepage's by default, or a page's own questions (service pages). Native <details>
+ * disclosures: every answer is in the HTML (readable by search engines and AI crawlers),
+ * keyboard accessible, and works without JavaScript.
+ * Publishes FAQPage structured data for exactly the questions shown, unless `structuredData` is
+ * false (service pages: docs/13-CONTENT-PLAYBOOK.md §11.3, no FAQ markup just to chase a rich
+ * result; Google limits FAQ rich results to government and health sites).
+ */
+export function FaqSection({
+  items = faqsFor({ quiz: features.quiz }),
+  copy = faqSection,
+  tone = "surface",
+  structuredData = true,
+}: {
+  items?: readonly FaqItem[];
+  copy?: FaqCopy;
+  tone?: "canvas" | "surface";
+  structuredData?: boolean;
+}) {
   return (
-    <Section id="faq" tone="surface" aria-labelledby="faq-title">
+    <Section id="faq" tone={tone} aria-labelledby="faq-title">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <SectionHeader
           id="faq-title"
-          eyebrow={faqSection.eyebrow}
-          title={faqSection.title}
-          description={<p>{faqSection.description}</p>}
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          description={copy.description && <p>{copy.description}</p>}
           className="mb-0 content-start lg:sticky lg:top-28 lg:self-start"
         />
         <div className="border-t border-line">
@@ -43,7 +58,7 @@ export function FaqSection() {
           ))}
         </div>
       </div>
-      <JsonLd data={faqJsonLd(items)} />
+      {structuredData && <JsonLd data={faqJsonLd(items)} />}
     </Section>
   );
 }

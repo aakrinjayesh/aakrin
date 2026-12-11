@@ -88,6 +88,13 @@ export const certifications: readonly Certification[] = [
   },
 ];
 
+/** Salesforce partner status. Tier and AppExchange listing are not confirmed: never state them. */
+export const salesforcePartner: Fact & { label: string } = {
+  label: "Salesforce Consulting Partner",
+  status: "confirmed",
+  note: "Confirmed by the team on 2026-12-08. Not yet listed on AppExchange; no tier given. Add the AppExchange listing to the Organization sameAs when it goes live.",
+};
+
 export interface CaseStudy extends Fact {
   id: string;
   title: string;

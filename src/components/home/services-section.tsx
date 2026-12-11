@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { Cta } from "@/components/cta/cta";
 import { Section } from "@/components/layout/section";
 import { SectionHeader } from "@/components/layout/section-header";
 import { MetaLabel, indexLabel } from "@/components/ui/meta-label";
 import { servicesSection } from "@/content/home";
+import { servicePagePath } from "@/content/service-pages";
 import { lifecycleStages, services } from "@/content/services";
 import { confirmed } from "@/content/types";
 
@@ -65,14 +67,25 @@ export function ServiceLifecycle() {
             </h3>
             <p className="text-sm md:pt-1">{stage.summary}</p>
             <ul className="flex flex-wrap gap-1.5 md:pt-0.5" aria-label={`${stage.label} services`}>
-              {stage.services.map((service) => (
-                <li
-                  key={service.id}
-                  className="rounded-md bg-canvas px-2.5 py-1 text-xs font-medium text-ink"
-                >
-                  {service.title}
-                </li>
-              ))}
+              {stage.services.map((service) => {
+                const href = servicePagePath(service);
+                return (
+                  <li key={service.id}>
+                    {href ? (
+                      <Link
+                        href={href}
+                        className="inline-flex rounded-md bg-canvas px-2.5 py-1 text-xs font-medium text-accent-strong underline underline-offset-2 hover:text-accent-hover"
+                      >
+                        {service.title}
+                      </Link>
+                    ) : (
+                      <span className="inline-flex rounded-md bg-canvas px-2.5 py-1 text-xs font-medium text-ink">
+                        {service.title}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </li>
         ))}

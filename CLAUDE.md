@@ -102,6 +102,7 @@ Read the relevant document before implementing the corresponding area:
 - `10-ANALYTICS.md` — event and conversion tracking
 - `11-CONVERSION.md` — CTA and lead-generation strategy
 - `12-IMPLEMENTATION-PLAN.md` — implementation sequence
+- `13-CONTENT-PLAYBOOK.md` — blog/Insights editorial, SEO and publishing rules (read before creating or editing any article)
 
 ## Important current-project context
 

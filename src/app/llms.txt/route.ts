@@ -1,14 +1,16 @@
 import { faqsFor } from "@/content/faq";
 import { industries } from "@/content/industries";
+import { liveInsights } from "@/content/insights";
 import { aboutPage, industriesPage, salesforcePage, servicesPage } from "@/content/pages";
 import { platforms } from "@/content/platforms";
+import { publishedServicePages } from "@/content/service-pages";
 import { services } from "@/content/services";
 import { positioning, site } from "@/content/site";
 import { confirmed, type Inline } from "@/content/types";
 import { env } from "@/lib/env";
 import { features } from "@/lib/features";
 import { defaultDescription } from "@/lib/seo/metadata";
-import { paths } from "@/lib/seo/routes";
+import { insightPath, paths, servicePath } from "@/lib/seo/routes";
 
 // /llms.txt: a plain Markdown summary of the site for AI tools, in the llmstxt.org format
 // (H1 name, blockquote summary, free text, then H2 sections of "- [name](url): notes" links).
@@ -34,6 +36,13 @@ const inlineToMarkdown = (parts: readonly Inline[]) =>
     .trim();
 
 export function GET() {
+  // Dedicated service pages, live ones only: drafts never go in llms.txt
+  const servicePages = new Map(
+    publishedServicePages()
+      .filter((page) => !page.draft)
+      .map((page) => [page.serviceId, servicePath(page.service.slug)]),
+  );
+
   const lines = [
     `# ${site.name}`,
     "",
@@ -54,7 +63,11 @@ export function GET() {
     "## Services",
     "",
     ...confirmed(services).map((service) =>
-      link(service.title, url(`${paths.services}#${service.slug ?? service.id}`), service.summary),
+      link(
+        service.title,
+        url(servicePages.get(service.id) ?? `${paths.services}#${service.slug ?? service.id}`),
+        service.summary,
+      ),
     ),
     "",
     "## Salesforce clouds and platforms",
@@ -73,6 +86,17 @@ export function GET() {
       ),
     ),
     "",
+    // Live articles only: drafts never go in llms.txt
+    ...(liveInsights().length > 0
+      ? [
+          "## Insights",
+          "",
+          ...liveInsights().map((article) =>
+            link(article.title, url(insightPath(article.slug)), article.metaDescription),
+          ),
+          "",
+        ]
+      : []),
     "## FAQ",
     "",
     ...faqsFor({ quiz: features.quiz }).map((faq) =>

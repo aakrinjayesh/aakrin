@@ -5,9 +5,12 @@ import { ServiceLifecycle } from "@/components/home/services-section";
 import { PageHeader } from "@/components/layout/page-header";
 import { Section } from "@/components/layout/section";
 import { SectionHeader } from "@/components/layout/section-header";
+import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
+import { linkArrowClasses } from "@/components/ui/button-styles";
 import { MetaLabel } from "@/components/ui/meta-label";
 import { servicesPage as copy } from "@/content/pages";
+import { servicePagePath } from "@/content/service-pages";
 import { lifecycleStages, services } from "@/content/services";
 import { confirmed } from "@/content/types";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -48,6 +51,12 @@ export default function ServicesPage() {
               )}
               <h3 className="text-xl">{service.title}</h3>
               <p className="text-sm">{service.summary}</p>
+              {servicePagePath(service) && (
+                <Link href={servicePagePath(service)!} className={linkArrowClasses}>
+                  {service.title} in detail
+                  <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </li>
           ))}
         </ul>

@@ -91,6 +91,25 @@ export const aboutPage = {
   },
 } as const satisfies PageCopy & Record<string, unknown>;
 
+/** /insights/ (docs/13-CONTENT-PLAYBOOK.md). Drafted 2026-12-09; needs product review. */
+export const insightsPage = {
+  meta: {
+    title: "Salesforce Insights and Guides",
+    description:
+      "Practical guides from Aakrin on Salesforce engineering, Agentforce and AI, Data Cloud, and Salesforce consulting and delivery.",
+  },
+  label: "Insights",
+  eyebrow: "Insights",
+  title: "Salesforce insights and guides",
+  lede: "Practical guides on Salesforce engineering, Agentforce and AI, Data Cloud, and delivery, for Salesforce consulting partners and the businesses that run Salesforce.",
+  empty: "New guides are on the way.",
+  readMore: "Read the guide",
+  published: "Published",
+  updated: "Updated",
+  onThisPage: "On this page",
+  sources: "Sources",
+} as const satisfies PageCopy & Record<string, unknown>;
+
 export const notFoundPage = {
   title: "Page not found",
   eyebrow: "404",

@@ -9,7 +9,8 @@ import { confirmed, type Inline } from "./types";
 // review. Every answer is built from confirmed sources only: positioning (docs/01), audiences
 // (docs/02, CLAUDE.md), services/platforms/clients content, site.ts and approved homepage copy.
 // Deliberately NOT answered until the facts are confirmed: pricing, start times, team size,
-// certifications, partner status, delivered Agentforce/Data Cloud projects.
+// certifications, partner tier, delivered Agentforce/Data Cloud projects. Partner status itself
+// was confirmed on 2026-12-08 (content/proof.ts salesforcePartner) but isn't added here yet.
 
 export interface Faq {
   id: string;

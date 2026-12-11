@@ -7,4 +7,9 @@ import { env } from "./env";
 export const features = {
   /** The 3-step qualification quiz behind "Tell us what you need" (FEATURE_QUIZ=true). */
   quiz: env.featureQuiz,
+  /**
+   * Draft content (status "unconfirmed" in src/content/service-pages.ts) is built for review on
+   * non-indexed builds only (ALLOW_INDEXING=false: local and preview). Never on the live site.
+   */
+  drafts: !env.allowIndexing,
 } as const;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Cta } from "@/components/cta/cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { MetaLabel } from "@/components/ui/meta-label";
@@ -13,13 +14,22 @@ type PageHeaderProps = {
   lede: string;
   /** Show the primary/secondary CTAs (off for pages such as the privacy policy) */
   actions?: boolean;
+  /** Extra line under the lede, e.g. an article's dates */
+  children?: ReactNode;
 };
 
 /**
  * Top of a section page: breadcrumb trail (visible, plus BreadcrumbList JSON-LD), the page's
  * only H1, a lede and, by default, the primary/secondary CTAs.
  */
-export function PageHeader({ breadcrumbs, eyebrow, title, lede, actions = true }: PageHeaderProps) {
+export function PageHeader({
+  breadcrumbs,
+  eyebrow,
+  title,
+  lede,
+  actions = true,
+  children,
+}: PageHeaderProps) {
   const trail = [{ name: "Home", path: "/" }, ...breadcrumbs];
 
   return (
@@ -60,6 +70,7 @@ export function PageHeader({ breadcrumbs, eyebrow, title, lede, actions = true }
           {title}
         </h1>
         <p className="max-w-[40em] text-lg leading-[1.55]">{lede}</p>
+        {children}
       </div>
       {actions && (
         <div className="flex flex-wrap gap-3">

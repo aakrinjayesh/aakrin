@@ -3,7 +3,7 @@ import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { confirmed, inlineToText, type Inline } from "@/content/types";
 import { env } from "@/lib/env";
-import { defaultDescription } from "./metadata";
+import { defaultDescription, ogImage } from "./metadata";
 
 /**
  * Site-wide graph: Organization + ProfessionalService, and the WebSite it publishes (the
@@ -99,6 +99,71 @@ export function servicesJsonLd(pagePath: string) {
         areaServed: "Worldwide",
       },
     })),
+  };
+}
+
+/** One service on its own page (/services/<slug>/), provided by the organization. */
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  const url = `${env.siteUrl}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name,
+    serviceType: name,
+    description,
+    url,
+    provider: organizationRef(),
+    areaServed: "Worldwide",
+  };
+}
+
+/**
+ * BlogPosting for an article (docs/13-CONTENT-PLAYBOOK.md §11.3). Author and publisher are the
+ * organization: no named author unless a real person has approved it.
+ */
+export function blogPostingJsonLd({
+  headline,
+  description,
+  path,
+  datePublished,
+  dateModified,
+  section,
+  keywords,
+}: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified?: string;
+  section: string;
+  keywords: readonly string[];
+}) {
+  const url = `${env.siteUrl}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    url,
+    mainEntityOfPage: url,
+    datePublished,
+    dateModified: dateModified ?? datePublished,
+    articleSection: section,
+    keywords: keywords.join(", "),
+    inLanguage: "en",
+    image: `${env.siteUrl}${ogImage.url}`,
+    author: organizationRef(),
+    publisher: organizationRef(),
   };
 }
 
